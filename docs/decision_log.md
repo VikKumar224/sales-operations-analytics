@@ -1,0 +1,11 @@
+# Decision Log
+
+Choices made during the project and the reason for each.
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-09-26 | Run SQL Server and AdventureWorks locally, not in the cloud | Keeps the project free and simple; the focus is SQL, not hosting. |
+| 2026-10-19 | Use SubTotal as the sales revenue column, not TotalDue | TotalDue = SubTotal + TaxAmt + Freight (checked on 5 rows). Tax and shipping are not sales. |
+| 2026-10-19 | Keep practice queries out of the repo | The repo holds checks and analysis only, so each SQL file has one clear purpose. |
+| 2026-12-21 | After joining Header to Detail, sum LineTotal, not SubTotal | Summing SubTotal after the join inflated sales about 24 times (sql/03_join_checks.sql). |
+| 2026-12-21 | Count orders from SalesOrderHeader, not after a join | Each order appears once in Header but once per line after the join. |
