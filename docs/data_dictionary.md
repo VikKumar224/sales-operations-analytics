@@ -24,8 +24,7 @@ Database: AdventureWorks2025 (SQL Server). Checks are in `sql/02_sales_table_gra
 - **Key columns:**
   - ProductID: which product is on the line
   - OrderQty: number of units of that product on the line (can be more than 1)
-  - LineTotal: dollar amount for the line (price × quantity, after any discount; not checked yet)
-
+  - LineTotal: dollar amount for the line (price × quantity, after any discount). Sum matches Header SubTotal ($109,846,381) in sql/03_join_checks.sql
 ## Relationship
 
 - SalesOrderHeader (one) to SalesOrderDetail (many), joined on SalesOrderID. About 3.9 lines per order.
