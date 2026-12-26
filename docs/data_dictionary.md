@@ -25,8 +25,9 @@ Database: AdventureWorks2025 (SQL Server). Checks are in `sql/02_sales_table_gra
   - ProductID: which product is on the line
   - OrderQty: number of units of that product on the line (can be more than 1)
   - LineTotal: dollar amount for the line (price × quantity, after any discount). Sum matches Header SubTotal ($109,846,381) in sql/03_join_checks.sql
+
 ## Relationship
 
 - SalesOrderHeader (one) to SalesOrderDetail (many), joined on SalesOrderID. About 3.9 lines per order.
-- Watch out: after joining, Header values like SubTotal repeat on every line, so summing them counts each order about 3.9 times. Sum SubTotal from Header alone, or LineTotal from Detail.
+- Watch out: after joining, Header values like SubTotal repeat on every line. Summing SubTotal after the join inflates sales about 24x ($2.6B vs. the true $109.8M in `sql/03_join_checks.sql`), because the largest orders have the most lines. Sum SubTotal from Header alone, or LineTotal from Detail.
 - One line ≠ one unit: OrderQty can be more than 1, so units = SUM(OrderQty).
