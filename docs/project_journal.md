@@ -37,3 +37,23 @@ Inspect a focused set of sales tables, starting with `Sales.SalesOrderHeader` an
 ### Next step
 
 Step 4: learn GROUP BY, pick a business question (for example, online vs. salesperson orders over time), and answer it with summaries from SalesOrderHeader.
+
+
+## 2026-12-26 — Channel trends and data quality checks
+
+### Work completed
+
+- Analyzed online vs. salesperson orders, total sales, average order value, and yearly share on `Sales.SalesOrderHeader` (`sql/04_sales_channel_trends.sql`).
+- Checked date ranges by year and confirmed 2022 (8 months) and 2025 (6 months) are partial years, while 2023 and 2024 are full 12-month years.
+- Ran data quality checks (`sql/05_data_checks.sql`) on `Sales.SalesOrderHeader`: 0 nulls in key columns, 0 rows with `SubTotal <= 0`, 0 `TotalDue` math mismatches across all 31,465 rows, and all 31,465 orders are `Status = 5` (Shipped).
+- Updated `README.md`, `docs/data_dictionary.md`, and `docs/decision_log.md` with the verified 2023–2024 findings and removed unused empty folders.
+
+### What I learned
+
+- Checking date ranges before comparing yearly totals matters without that check, 2022 and 2025 would look like huge swings just because they are missing months.
+- Order count and revenue tell two different stories. From 2023 to 2024, online orders jumped from 71.5% to 88.8% of total orders, but average online order size dropped from $2,328 to $853. Salesperson orders averaged ~$20.6k in 2024, so they still brought in 75.3% of revenue.
+- Running basic data checks (nulls, status codes, negative amounts, and full table math) before reporting numbers makes it easy to back up the results instead of assuming the table is clean.
+
+### Next step
+
+Build on these verified SQL outputs—either by adding a second business question in SQL (like product categories or territories) or moving the clean summaries into Excel/Power BI.

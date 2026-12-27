@@ -12,7 +12,9 @@ Database: AdventureWorks2025 (SQL Server). Checks are in `sql/02_sales_table_gra
 - **Key columns:**
   - OrderDate: date the order was placed (stored with a time part, always 00:00:00 in the rows I looked at)
   - SubTotal: price of the products on the order, before tax and shipping. Use this for sales revenue
-  - TotalDue: SubTotal + TaxAmt + Freight (checked on 5 rows). What the customer paid in total, not revenue
+  - TotalDue: SubTotal + TaxAmt + Freight (checked on all 31,465 rows in `sql/05_data_checks.sql`, 0 mismatches). What the customer paid in total, not revenue
+  - OnlineOrderFlag: 1 = Online order, 0 = Salesperson order. Used to split sales by channel
+  - Status: order status code. Verified all 31,465 rows are 5 (Shipped) in `sql/05_data_checks.sql`, so no cancelled or rejected orders are in the table
 
 ## Sales.SalesOrderDetail
 
